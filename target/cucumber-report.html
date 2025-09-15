@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Cucumber</title>
+	<meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+	<style>
+.cucumber-react .cucumber-status--passed {
+  color: #2CB14A;
+}
+.cucumber-react .cucumber-status--skipped {
+  color: #00A0CC;
+}
+.cucumber-react .cucumber-status--pending {
+  color: #FFAD33;
+}
+.cucumber-react .cucumber-status--undefined {
+  color: #FFAD33;
+}
+.cucumber-react .cucumber-status--ambiguous {
+  color: #F4EBFD;
+}
+.cucumber-react .cucumber-status--failed {
+  color: #BB0000;
+}
+.cucumber-react .cucumber-status--unknown {
+  color: #B6BECB;
+}
+.cucumber-react h1, .cucumber-react h2, .cucumber-react h3 {
+  padding: 0;
+  margin: 0;
+}
+.cucumber-react a {
+  color: inherit;
+}
+.cucumber-react .gherkin-document-list {
+  font: 14px "Open Sans", sans-serif;
+  color: #161C24;
+  background: #fff;
+  overflow-x: hidden;
+}
+.cucumber-react .cucumber-title {
+  margin-top: 0.3em;
+  margin-bottom: 0;
+  display: inline-block;
+}
+.cucumber-react .cucumber-title__keyword {
+  font-weight: bold;
+}
+.cucumber-react .cucumber-title__text {
+  font-weight: normal;
+}
+.cucumber-react .cucumber-tags {
+  padding: 0;
+  margin-bottom: 0;
+}
+.cucumber-react .cucumber-tags .cucumber-tag {
+  display: inline;
+  list-style-type: none;
+  padding: 4px 8px 4px 8px;
+  margin-right: 6px;
+  background-color: #FFFFFF;
+  border-radius: 6px;
+}
+.cucumber-react .cucumber-feature__icon {
+  padding-top: 0.35em;
+  padding-right: 0.5em;
+}
+.cucumber-react .cucumber-description,
+.cucumber-react .cucumber-children {
+  margin-left: 1em;
+}
+.cucumber-react .cucumber-feature,
+.cucumber-react .cucumber-rule,
+.cucumber-react .cucumber-scenario,
+.cucumber-react .cucumber-background {
+  margin-bottom: 1em;
+}
+.cucumber-react .cucumber-steps {
+  list-style-type: none;
+  padding-left: 10px;
+}
+.cucumber-react .cucumber-steps .cucumber-step {
+  display: flex;
+}
+.cucumber-react .cucumber-steps .cucumber-step__status {
+  padding-top: 0.2em;
+  padding-right: 0.5em;
+}
+.cucumber-react .cucumber-steps .cucumber-step__content {
+  flex-grow: 1;
+}
+.cucumber-react .cucumber-steps .cucumber-step__keyword {
+  font-weight: bold;
+}
+.cucumber-react .cucumber-steps .cucumber-step__text {
+  font-weight: normal;
+}
+.cucumber-react .cucumber-steps .cucumber-step__param {
+  font-weight: normal;
+  font-style: italic;
+}
+.cucumber-react .cucumber-table {
+  border-collapse: collapse;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+.cucumber-react .cucumber-table__header-cell {
+  border: 1px solid #4B5662;
+  padding: 0.3em;
+}
+.cucumber-react .cucumber-table__cell {
+  border: 1px solid #4B5662;
+  padding: 0.3em;
+}
+.cucumber-react .cucumber-table__cell__status {
+  padding: 0.5em 3px 3px 3px;
+}
+.cucumber-react .cucumber-table__cell__step {
+  flex-grow: 1;
+}
+.cucumber-react .cucumber-code {
+  padding: 0.25em;
+  background-color: #ebebeb;
+}
+.cucumber-react .cucumber-error {
+  padding: 0.5em;
+  margin: 0;
+  overflow: scroll;
+}
+.cucumber-react .cucumber-no-documents {
+  font: 14px "Open Sans", sans-serif;
+}
+.cucumber-react .cucumber-attachment {
+  background-color: #ebebeb;
+  padding: 0.5em;
+}
+.cucumber-react .cucumber-attachment__icon {
+  margin-right: 0.5em;
+}
+.cucumber-react .cucumber-attachment__image {
+  margin-top: 1em;
+}
+.cucumber-react .cucumber-anchor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 0.3em;
+}
+.cucumber-react .cucumber-anchor__link {
+  opacity: 0;
+  transition: all 0.35s ease-in-out;
+  position: absolute;
+  left: -20px;
+  display: flex;
+  align-items: center;
+}
+.cucumber-react .cucumber-anchor__icon {
+  margin-right: 0.5em;
+}
+.cucumber-react .cucumber-anchor:hover a {
+  opacity: 1;
+  width: max-content;
+  transition: all 0.35s ease-in-out;
+}
+.cucumber-react .cucumber-anchor > * {
+  height: 100%;
+  margin-top: 0px;
+}
+
+.cucumber-report-header {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font: 11px "Open Sans", sans-serif;
+  margin-bottom: 1em;
+}
+.cucumber-report-header > * {
+  padding: 1em;
+}
+.cucumber-report-header .cucumber-status-filter {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.cucumber-report-header .cucumber-status-filter table {
+  width: 100%;
+}
+.cucumber-report-header .cucumber-execution-data {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.cucumber-report-header .cucumber-search-bar {
+  border-right: 0;
+}
+.cucumber-report-header .cucumber-search-bar form.cucumber-search-bar-search {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 9fr 1fr;
+}
+.cucumber-report-header .cucumber-search-bar form.cucumber-search-bar-search input {
+  padding: 0.4em;
+  border-radius: 0;
+}
+.cucumber-report-header .cucumber-search-bar form.cucumber-search-bar-search button {
+  height: 2.2em;
+  padding-left: 0.6em;
+  padding-right: 0.6em;
+}
+.cucumber-report-header .cucumber-search-bar p.help {
+  font-size: 80%;
+}
+.cucumber-report-header .cucumber-search-bar form.cucumber-search-bar-filter ul {
+  display: inline;
+}
+.cucumber-report-header .cucumber-search-bar form.cucumber-search-bar-filter ul li {
+  list-style-type: none;
+  display: inline-block;
+}
+.cucumber-report-header .cucumber-search-bar form.cucumber-search-bar-filter ul li input {
+  display: inline-block;
+  width: auto;
+  height: 0.6em;
+}
+.cucumber-report-header .cucumber-search-bar form.cucumber-search-bar-filter ul li label {
+  padding-right: 1em;
+}
+
+@media only screen and (min-width: 600px) {
+  .cucumber-report-header {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cucumber-report-header .cucumber-status-filter {
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  .cucumber-report-header .cucumber-search-bar {
+    grid-column: 1/-1;
+  }
+}
+@media only screen and (min-width: 992px) {
+  .cucumber-report-header {
+    grid-template-columns: 1fr 1fr 2fr;
+  }
+  .cucumber-report-header .cucumber-status-filter {
+    border-bottom: 0;
+  }
+  .cucumber-report-header .cucumber-execution-data {
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 0;
+  }
+  .cucumber-report-header .cucumber-search-bar {
+    grid-column: auto;
+  }
+}
+.accordion {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+}
+
+.accordion__item + .accordion__item {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.accordion__button {
+    background-color: #f4f4f4;
+    color: #444;
+    cursor: pointer;
+    padding: 10px;
+    width: 100%;
+    text-align: left;
+    border: none;
+}
+
+.accordion__button:hover {
+    background-color: #ddd;
+}
+
+.accordion__button:before {
+    display: inline-block;
+    content: '';
+    height: 10px;
+    width: 10px;
+    margin-right: 12px;
+    border-bottom: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(-45deg);
+}
+
+.accordion__button[aria-expanded='true']::before,
+.accordion__button[aria-selected='true']::before {
+    transform: rotate(45deg);
+}
+
+.accordion__panel {
+    padding: 20px;
+    animation: fadein 0.35s ease-in;
+}
+
+	</style>
+</head>
+<body>
+<div id="content">
+</div>
+<script>
+window.CUCUMBER_MESSAGES = [{"meta":{"protocolVersion":"13.2.0","implementation":{"name":"cucumber-jvm","version":"6.9.0"},"runtime":{"name":"Java HotSpot(TM) 64-Bit Server VM","version":"11.0.11+9-LTS-194"},"os":{"name":"Windows 10"},"cpu":{"name":"amd64"}}},{"testRunStarted":{"timestamp":{"seconds":"1757961852","nanos":512079100}}},{"source":{"uri":"file:///C:/Users/amos_/eclipse-workspace/Renato/magentoTeste/src/test/resources/features/cadLogin.feature","data":"#Author: your.email@your.domain.com\n\n@all\nFeature: Cadastro de conta\n  Eu como usuario quero cadastrar uma conta\n\n  @createaccount\n  Scenario: Criar a conta\n    Given que eu esteja no site \"https://magento2-demo.magebit.com/\"\n    And clique em Create an Account\n    When abrir a tela de cadastro\n    And preencher o First name\n    And preencher o Last name\n    And preencher o email\n    And preencher o password\n    And preencher o confirm password\n    And clicar no botao Create an Account\n    Then a conta sera cadastrada\n    And valido com a tela da conta aberta\n\n ","mediaType":"text/x.cucumber.gherkin+plain"}},{"gherkinDocument":{"uri":"file:///C:/Users/amos_/eclipse-workspace/Renato/magentoTeste/src/test/resources/features/cadLogin.feature","feature":{"location":{"line":4,"column":1},"tags":[{"location":{"line":3,"column":1},"name":"@all","id":"4a9da12a-8cde-432b-b8e2-1dc98d768bc0"}],"language":"en","keyword":"Feature","name":"Cadastro de conta","description":"  Eu como usuario quero cadastrar uma conta","children":[{"scenario":{"location":{"line":8,"column":3},"tags":[{"location":{"line":7,"column":3},"name":"@createaccount","id":"c250c5bb-6777-4b7a-a2c6-fb0bfd2e05e5"}],"keyword":"Scenario","name":"Criar a conta","steps":[{"location":{"line":9,"column":5},"keyword":"Given ","text":"que eu esteja no site \"https://magento2-demo.magebit.com/\"","id":"3a67aa1d-3e99-4aa4-967e-30237dd11036"},{"location":{"line":10,"column":5},"keyword":"And ","text":"clique em Create an Account","id":"c8cfe000-c9d8-4965-80a2-5cd2418c94e0"},{"location":{"line":11,"column":5},"keyword":"When ","text":"abrir a tela de cadastro","id":"5790e340-f323-44df-b202-08a83921c917"},{"location":{"line":12,"column":5},"keyword":"And ","text":"preencher o First name","id":"8d218fbb-aa54-421d-b777-61c169e4b725"},{"location":{"line":13,"column":5},"keyword":"And ","text":"preencher o Last name","id":"d9e90d4f-014a-41f8-a187-9f697a756b86"},{"location":{"line":14,"column":5},"keyword":"And ","text":"preencher o email","id":"0d40e93d-5677-4ec3-9ad6-bf6684d8023f"},{"location":{"line":15,"column":5},"keyword":"And ","text":"preencher o password","id":"45648751-b579-4cab-b88c-0f8fbaeb63c9"},{"location":{"line":16,"column":5},"keyword":"And ","text":"preencher o confirm password","id":"670cf227-4026-42b7-88f7-8fa053db0fe9"},{"location":{"line":17,"column":5},"keyword":"And ","text":"clicar no botao Create an Account","id":"c8327f47-5e03-4961-82c2-6a22dd1e4841"},{"location":{"line":18,"column":5},"keyword":"Then ","text":"a conta sera cadastrada","id":"64f3bbee-e4b9-4948-b9a7-24f3083ca951"},{"location":{"line":19,"column":5},"keyword":"And ","text":"valido com a tela da conta aberta","id":"68ca5646-1fa2-4bfe-ab01-9e0f46fe0a99"}],"id":"2c85033c-f743-40b4-b87c-21263a7d397b"}}]},"comments":[{"location":{"line":1,"column":1},"text":"#Author: your.email@your.domain.com"}]}},{"pickle":{"id":"95cb8096-0f35-4147-976a-9760b80f01eb","uri":"file:///C:/Users/amos_/eclipse-workspace/Renato/magentoTeste/src/test/resources/features/cadLogin.feature","name":"Criar a conta","language":"en","steps":[{"text":"que eu esteja no site \"https://magento2-demo.magebit.com/\"","id":"9968e67a-3025-42c6-86b3-cbfac4eb8cf7","astNodeIds":["3a67aa1d-3e99-4aa4-967e-30237dd11036"]},{"text":"clique em Create an Account","id":"801f92f7-e2a9-42b9-afe6-ffa685a2bac6","astNodeIds":["c8cfe000-c9d8-4965-80a2-5cd2418c94e0"]},{"text":"abrir a tela de cadastro","id":"a4f7ffa7-acd5-4014-a973-b219b8bbdc8d","astNodeIds":["5790e340-f323-44df-b202-08a83921c917"]},{"text":"preencher o First name","id":"52559bdc-59c0-4ee1-9b3a-942bf7847842","astNodeIds":["8d218fbb-aa54-421d-b777-61c169e4b725"]},{"text":"preencher o Last name","id":"267f4697-a225-4cae-b44f-b66c61ee16c5","astNodeIds":["d9e90d4f-014a-41f8-a187-9f697a756b86"]},{"text":"preencher o email","id":"4d660454-7a9a-45cd-a478-dd87f66935c5","astNodeIds":["0d40e93d-5677-4ec3-9ad6-bf6684d8023f"]},{"text":"preencher o password","id":"5ee9288e-b66e-4241-ad22-13bd683d5a83","astNodeIds":["45648751-b579-4cab-b88c-0f8fbaeb63c9"]},{"text":"preencher o confirm password","id":"efaf1e5b-16ad-403b-b3af-3c65ee9bbc39","astNodeIds":["670cf227-4026-42b7-88f7-8fa053db0fe9"]},{"text":"clicar no botao Create an Account","id":"60114802-9769-44b1-998c-ac5bb8b7031e","astNodeIds":["c8327f47-5e03-4961-82c2-6a22dd1e4841"]},{"text":"a conta sera cadastrada","id":"52263b9d-1187-4cd8-84fa-1044c5ac2cd9","astNodeIds":["64f3bbee-e4b9-4948-b9a7-24f3083ca951"]},{"text":"valido com a tela da conta aberta","id":"87ac0680-f43f-4d56-ac36-591b9246f4ca","astNodeIds":["68ca5646-1fa2-4bfe-ab01-9e0f46fe0a99"]}],"tags":[{"name":"@all","astNodeId":"4a9da12a-8cde-432b-b8e2-1dc98d768bc0"},{"name":"@createaccount","astNodeId":"c250c5bb-6777-4b7a-a2c6-fb0bfd2e05e5"}],"astNodeIds":["2c85033c-f743-40b4-b87c-21263a7d397b"]}},{"source":{"uri":"file:///C:/Users/amos_/eclipse-workspace/Renato/magentoTeste/src/test/resources/features/carrinho.feature","data":"#Author: your.email@your.domain.com\n\n@all\nFeature: Preencher o carrinho\n  Eu como usuario quero inserir um produto para ver ele no carrinho  \n\n@carrinho\n  Scenario: Inserindo produto no carrinho\n  Given que eu entre no site \"https://magento2-demo.magebit.com/\"\n  And clicar em Sign In\n  And preencher os campos email e password\n  And clicar no botao Sign In\n  When eu clicar em um item na tela\n  And escolher um item\n  And escolher o tamanho\n  And selecionar a cor\n  And clicar em Add to Cart\n  And clicar no carrinho\n  Then posso validar que o item esta no carrinho\n  And clicar em Proceed to Checkout\n  And preencher os campos\n  And clicar em Next\n  And Valido a tela de pagamento  \n ","mediaType":"text/x.cucumber.gherkin+plain"}},{"gherkinDocument":{"uri":"file:///C:/Users/amos_/eclipse-workspace/Renato/magentoTeste/src/test/resources/features/carrinho.feature","feature":{"location":{"line":4,"column":1},"tags":[{"location":{"line":3,"column":1},"name":"@all","id":"79d44d52-1a5b-439b-ba32-2dd759085bae"}],"language":"en","keyword":"Feature","name":"Preencher o carrinho","description":"  Eu como usuario quero inserir um produto para ver ele no carrinho  ","children":[{"scenario":{"location":{"line":8,"column":3},"tags":[{"location":{"line":7,"column":1},"name":"@carrinho","id":"b9700460-244e-465d-b3b7-e2c66d0f3cee"}],"keyword":"Scenario","name":"Inserindo produto no carrinho","steps":[{"location":{"line":9,"column":3},"keyword":"Given ","text":"que eu entre no site \"https://magento2-demo.magebit.com/\"","id":"5dbba41a-e268-44ab-a35d-0a6d4ba628d1"},{"location":{"line":10,"column":3},"keyword":"And ","text":"clicar em Sign In","id":"5453300a-fbed-44ad-ab09-196e513b033d"},{"location":{"line":11,"column":3},"keyword":"And ","text":"preencher os campos email e password","id":"b720e59a-7e06-449c-9582-e46d4b72c126"},{"location":{"line":12,"column":3},"keyword":"And ","text":"clicar no botao Sign In","id":"a7ddd940-3af9-46b3-b481-f6e30a14d848"},{"location":{"line":13,"column":3},"keyword":"When ","text":"eu clicar em um item na tela","id":"e732eed8-125c-4f91-b14a-c44b2292fd49"},{"location":{"line":14,"column":3},"keyword":"And ","text":"escolher um item","id":"46177950-6808-4cde-8380-dcbc64a94ec4"},{"location":{"line":15,"column":3},"keyword":"And ","text":"escolher o tamanho","id":"bebe3dd8-a47f-4a44-b6ec-98d577a7c5fd"},{"location":{"line":16,"column":3},"keyword":"And ","text":"selecionar a cor","id":"c223eccc-ba66-4dfe-b7d5-2c45d3efde86"},{"location":{"line":17,"column":3},"keyword":"And ","text":"clicar em Add to Cart","id":"b1bd7951-d90e-42ee-8827-bb6e4f1b9d9f"},{"location":{"line":18,"column":3},"keyword":"And ","text":"clicar no carrinho","id":"2dcfe6ed-9bfa-4723-8808-ca1cc6c3bc67"},{"location":{"line":19,"column":3},"keyword":"Then ","text":"posso validar que o item esta no carrinho","id":"1ee6224b-528a-42a9-9c19-57048fd9a9db"},{"location":{"line":20,"column":3},"keyword":"And ","text":"clicar em Proceed to Checkout","id":"79ee5dbb-fc97-4acb-afe5-a683753286d2"},{"location":{"line":21,"column":3},"keyword":"And ","text":"preencher os campos","id":"d17117c5-0a4f-4367-84cf-197a17431060"},{"location":{"line":22,"column":3},"keyword":"And ","text":"clicar em Next","id":"af830d1e-b58f-46ce-a36c-2b0140b76e23"},{"location":{"line":23,"column":3},"keyword":"And ","text":"Valido a tela de pagamento","id":"79e6c56e-a606-40a3-b65c-9ba239d31228"}],"id":"6a824d50-6344-4e75-a9bc-7b1616fec1a1"}}]},"comments":[{"location":{"line":1,"column":1},"text":"#Author: your.email@your.domain.com"}]}},{"pickle":{"id":"b4acacab-8149-465d-acb2-920483394645","uri":"file:///C:/Users/amos_/eclipse-workspace/Renato/magentoTeste/src/test/resources/features/carrinho.feature","name":"Inserindo produto no carrinho","language":"en","steps":[{"text":"que eu entre no site \"https://magento2-demo.magebit.com/\"","id":"4e47faa4-9352-4510-9953-630d18ab0920","astNodeIds":["5dbba41a-e268-44ab-a35d-0a6d4ba628d1"]},{"text":"clicar em Sign In","id":"53ade69d-559a-49e3-8e97-d8c2cec29c9a","astNodeIds":["5453300a-fbed-44ad-ab09-196e513b033d"]},{"text":"preencher os campos email e password","id":"3084c098-6f3a-4a25-8579-3f6061844e31","astNodeIds":["b720e59a-7e06-449c-9582-e46d4b72c126"]},{"text":"clicar no botao Sign In","id":"9f460f22-f709-45ed-a665-9ff5e38b18c0","astNodeIds":["a7ddd940-3af9-46b3-b481-f6e30a14d848"]},{"text":"eu clicar em um item na tela","id":"1a7d3f77-9b5c-4b9f-b6fc-278284da22e9","astNodeIds":["e732eed8-125c-4f91-b14a-c44b2292fd49"]},{"text":"escolher um item","id":"4fbc8f69-899c-4322-b8d4-5b0264f2ccd6","astNodeIds":["46177950-6808-4cde-8380-dcbc64a94ec4"]},{"text":"escolher o tamanho","id":"8184d165-1c3c-4b9b-bade-fe6312ab8e95","astNodeIds":["bebe3dd8-a47f-4a44-b6ec-98d577a7c5fd"]},{"text":"selecionar a cor","id":"2e53aab1-1675-437e-b554-e50bc3de08d7","astNodeIds":["c223eccc-ba66-4dfe-b7d5-2c45d3efde86"]},{"text":"clicar em Add to Cart","id":"8fee72d4-183c-4d19-8b1f-b39c221cb274","astNodeIds":["b1bd7951-d90e-42ee-8827-bb6e4f1b9d9f"]},{"text":"clicar no carrinho","id":"67162ca2-076e-4505-9528-778293b011d8","astNodeIds":["2dcfe6ed-9bfa-4723-8808-ca1cc6c3bc67"]},{"text":"posso validar que o item esta no carrinho","id":"40e47e01-367a-4b19-a152-0fbbb7c82e51","astNodeIds":["1ee6224b-528a-42a9-9c19-57048fd9a9db"]},{"text":"clicar em Proceed to Checkout","id":"b9cd2c64-b99e-4fe0-bb00-df5bb4343570","astNodeIds":["79ee5dbb-fc97-4acb-afe5-a683753286d2"]},{"text":"preencher os campos","id":"4e467b43-7e30-4085-99fb-9ff1ba436347","astNodeIds":["d17117c5-0a4f-4367-84cf-197a17431060"]},{"text":"clicar em Next","id":"d3c17d51-4e97-4430-9b7a-a8266730ac77","astNodeIds":["af830d1e-b58f-46ce-a36c-2b0140b76e23"]},{"text":"Valido a tela de pagamento","id":"a96c87c7-4d66-44f9-af6a-eac08bf161a9","astNodeIds":["79e6c56e-a606-40a3-b65c-9ba239d31228"]}],"tags":[{"name":"@all","astNodeId":"79d44d52-1a5b-439b-ba32-2dd759085bae"},{"name":"@carrinho","astNodeId":"b9700460-244e-465d-b3b7-e2c66d0f3cee"}],"astNodeIds":["6a824d50-6344-4e75-a9bc-7b1616fec1a1"]}},{"source":{"uri":"file:///C:/Users/amos_/eclipse-workspace/Renato/magentoTeste/src/test/resources/features/login.feature","data":"#Author: your.email@your.domain.com\n\n@all\nFeature: Efetuando o login da conta\n  Eu como usuario quero efetuar o login para acessar minha conta\n  \n  \n@login\n  Scenario: Efetuando login \n  Given que eu entre no site \"https://magento2-demo.magebit.com/\"\n  And clicar em Sign In\n  And preencher os campos email e password\n  And clicar no botao Sign In\n  When o login for efetuado\n  Then sera validado que foi efetuado o login\n  \n  ","mediaType":"text/x.cucumber.gherkin+plain"}},{"gherkinDocument":{"uri":"file:///C:/Users/amos_/eclipse-workspace/Renato/magentoTeste/src/test/resources/features/login.feature","feature":{"location":{"line":4,"column":1},"tags":[{"location":{"line":3,"column":1},"name":"@all","id":"99435701-144b-4910-aa2f-e2f8812813eb"}],"language":"en","keyword":"Feature","name":"Efetuando o login da conta","description":"  Eu como usuario quero efetuar o login para acessar minha conta","children":[{"scenario":{"location":{"line":9,"column":3},"tags":[{"location":{"line":8,"column":1},"name":"@login","id":"9245b14d-4a6e-4e93-b322-07ec9dd25808"}],"keyword":"Scenario","name":"Efetuando login","steps":[{"location":{"line":10,"column":3},"keyword":"Given ","text":"que eu entre no site \"https://magento2-demo.magebit.com/\"","id":"7ef2a6ff-9466-441d-b9ec-535bfd89c609"},{"location":{"line":11,"column":3},"keyword":"And ","text":"clicar em Sign In","id":"d4ba9834-18ab-45d8-a31b-57317f6eb74a"},{"location":{"line":12,"column":3},"keyword":"And ","text":"preencher os campos email e password","id":"f8cf7f02-63c0-46b7-8936-6b8cf0052760"},{"location":{"line":13,"column":3},"keyword":"And ","text":"clicar no botao Sign In","id":"03c6d1d4-0671-48fb-81c6-9a20fc7d9757"},{"location":{"line":14,"column":3},"keyword":"When ","text":"o login for efetuado","id":"44197cf3-2885-4e44-b2d3-d8c41f8e4455"},{"location":{"line":15,"column":3},"keyword":"Then ","text":"sera validado que foi efetuado o login","id":"4b8df8c9-8132-402b-a9e6-ae82d0964e3f"}],"id":"5142ed30-0b8d-4921-9261-5ae7449b8b8a"}}]},"comments":[{"location":{"line":1,"column":1},"text":"#Author: your.email@your.domain.com"}]}},{"pickle":{"id":"eb6ee992-820a-46ab-9d01-d31d44670e7e","uri":"file:///C:/Users/amos_/eclipse-workspace/Renato/magentoTeste/src/test/resources/features/login.feature","name":"Efetuando login","language":"en","steps":[{"text":"que eu entre no site \"https://magento2-demo.magebit.com/\"","id":"255e5e18-9f37-4cf8-ad2f-470a53681f48","astNodeIds":["7ef2a6ff-9466-441d-b9ec-535bfd89c609"]},{"text":"clicar em Sign In","id":"48ea56e9-2692-4ac4-87cb-02f77111692a","astNodeIds":["d4ba9834-18ab-45d8-a31b-57317f6eb74a"]},{"text":"preencher os campos email e password","id":"6404216d-e1b8-4699-bf01-cc5579d8786f","astNodeIds":["f8cf7f02-63c0-46b7-8936-6b8cf0052760"]},{"text":"clicar no botao Sign In","id":"dd17795c-e5ef-49c2-84e6-be2734577742","astNodeIds":["03c6d1d4-0671-48fb-81c6-9a20fc7d9757"]},{"text":"o login for efetuado","id":"971615c2-2de2-430f-a3ad-f49f7712d921","astNodeIds":["44197cf3-2885-4e44-b2d3-d8c41f8e4455"]},{"text":"sera validado que foi efetuado o login","id":"f72be285-f86e-466d-b784-eb8c788fecf9","astNodeIds":["4b8df8c9-8132-402b-a9e6-ae82d0964e3f"]}],"tags":[{"name":"@all","astNodeId":"99435701-144b-4910-aa2f-e2f8812813eb"},{"name":"@login","astNodeId":"9245b14d-4a6e-4e93-b322-07ec9dd25808"}],"astNodeIds":["5142ed30-0b8d-4921-9261-5ae7449b8b8a"]}},{"testCase":{"id":"1af80c05-f339-4960-b266-52a44295144d","pickleId":"95cb8096-0f35-4147-976a-9760b80f01eb","testSteps":[{"id":"2a63e7a8-edd4-4492-a336-27d04fa5486c","pickleStepId":"9968e67a-3025-42c6-86b3-cbfac4eb8cf7","stepDefinitionIds":["7651187c-bc98-4f81-8334-18e7e30eefce"],"stepMatchArgumentsLists":[{"stepMatchArguments":[{"parameterTypeName":"string","group":{"start":22,"value":"\"https://magento2-demo.magebit.com/\"","children":[{"start":23,"value":"https://magento2-demo.magebit.com/","children":[{}]},{"children":[{}]}]}}]}]},{"id":"2752bd40-f713-425b-b73e-81da94fa8fd7","pickleStepId":"801f92f7-e2a9-42b9-afe6-ffa685a2bac6","stepDefinitionIds":["300b64f8-14eb-48e4-be89-aa5f13743c33"],"stepMatchArgumentsLists":[{}]},{"id":"60fbf231-9c9c-424e-af1b-ba145b2d53ab","pickleStepId":"a4f7ffa7-acd5-4014-a973-b219b8bbdc8d","stepDefinitionIds":["e77846a4-0247-412f-b72c-e96602d0161e"],"stepMatchArgumentsLists":[{}]},{"id":"6a764b59-816d-4005-b4b9-14cc01aa3789","pickleStepId":"52559bdc-59c0-4ee1-9b3a-942bf7847842","stepDefinitionIds":["53432bd0-ea64-429a-8100-2ea4e6b4c927"],"stepMatchArgumentsLists":[{}]},{"id":"721cfa8d-f6d4-4f2f-ac6b-873cf0caa47a","pickleStepId":"267f4697-a225-4cae-b44f-b66c61ee16c5","stepDefinitionIds":["c8bb0ad2-354a-4dec-8827-b74c816680f5"],"stepMatchArgumentsLists":[{}]},{"id":"34eed458-1f27-486f-b771-f5a9f3097d21","pickleStepId":"4d660454-7a9a-45cd-a478-dd87f66935c5","stepDefinitionIds":["7c301e85-8d40-417a-a679-c3dad3a6a504"],"stepMatchArgumentsLists":[{}]},{"id":"78fd65c3-dd6d-4a2a-9e63-51de73e3a228","pickleStepId":"5ee9288e-b66e-4241-ad22-13bd683d5a83","stepDefinitionIds":["40612011-4534-442b-bebc-8988ff1da386"],"stepMatchArgumentsLists":[{}]},{"id":"d53b60c4-fbcc-4ce6-91a4-718bece02d0d","pickleStepId":"efaf1e5b-16ad-403b-b3af-3c65ee9bbc39","stepDefinitionIds":["d3e6b527-5b84-439c-803c-1e9842358ebd"],"stepMatchArgumentsLists":[{}]},{"id":"b93d7b43-fd95-4351-b78e-632b86975b43","pickleStepId":"60114802-9769-44b1-998c-ac5bb8b7031e","stepDefinitionIds":["a6c24207-58cd-43d4-9d6d-199e6697b978"],"stepMatchArgumentsLists":[{}]},{"id":"31493c18-bad8-4011-8099-7f66a384a4c1","pickleStepId":"52263b9d-1187-4cd8-84fa-1044c5ac2cd9","stepDefinitionIds":["5211124d-285a-405f-8ec3-b6a0b060a545"],"stepMatchArgumentsLists":[{}]},{"id":"6fd6fbbc-f043-4077-9535-9b785b1eace3","pickleStepId":"87ac0680-f43f-4d56-ac36-591b9246f4ca","stepDefinitionIds":["c35abe70-4eee-487f-aa07-ff5c46cf378b"],"stepMatchArgumentsLists":[{}]}]}},{"testCaseStarted":{"timestamp":{"seconds":"1757961852","nanos":926051000},"testCaseId":"1af80c05-f339-4960-b266-52a44295144d","id":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepStarted":{"timestamp":{"seconds":"1757961853","nanos":66782300},"testStepId":"2a63e7a8-edd4-4492-a336-27d04fa5486c","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepFinished":{"testStepResult":{"status":"PASSED","duration":{"seconds":"4","nanos":971516600}},"timestamp":{"seconds":"1757961858","nanos":38298900},"testStepId":"2a63e7a8-edd4-4492-a336-27d04fa5486c","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepStarted":{"timestamp":{"seconds":"1757961858","nanos":66634700},"testStepId":"2752bd40-f713-425b-b73e-81da94fa8fd7","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepFinished":{"testStepResult":{"status":"PASSED","duration":{"nanos":971232200}},"timestamp":{"seconds":"1757961859","nanos":37866900},"testStepId":"2752bd40-f713-425b-b73e-81da94fa8fd7","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepStarted":{"timestamp":{"seconds":"1757961859","nanos":38863900},"testStepId":"60fbf231-9c9c-424e-af1b-ba145b2d53ab","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepFinished":{"testStepResult":{"status":"PASSED","duration":{}},"timestamp":{"seconds":"1757961859","nanos":38863900},"testStepId":"60fbf231-9c9c-424e-af1b-ba145b2d53ab","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepStarted":{"timestamp":{"seconds":"1757961859","nanos":42478200},"testStepId":"6a764b59-816d-4005-b4b9-14cc01aa3789","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepFinished":{"testStepResult":{"status":"PASSED","duration":{"nanos":125371800}},"timestamp":{"seconds":"1757961859","nanos":167850000},"testStepId":"6a764b59-816d-4005-b4b9-14cc01aa3789","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepStarted":{"timestamp":{"seconds":"1757961859","nanos":168399400},"testStepId":"721cfa8d-f6d4-4f2f-ac6b-873cf0caa47a","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepFinished":{"testStepResult":{"status":"PASSED","duration":{"nanos":95480900}},"timestamp":{"seconds":"1757961859","nanos":263880300},"testStepId":"721cfa8d-f6d4-4f2f-ac6b-873cf0caa47a","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepStarted":{"timestamp":{"seconds":"1757961859","nanos":263880300},"testStepId":"34eed458-1f27-486f-b771-f5a9f3097d21","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepFinished":{"testStepResult":{"status":"PASSED","duration":{"nanos":225281300}},"timestamp":{"seconds":"1757961859","nanos":489161600},"testStepId":"34eed458-1f27-486f-b771-f5a9f3097d21","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepStarted":{"timestamp":{"seconds":"1757961859","nanos":490159600},"testStepId":"78fd65c3-dd6d-4a2a-9e63-51de73e3a228","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepFinished":{"testStepResult":{"status":"PASSED","duration":{"nanos":236464000}},"timestamp":{"seconds":"1757961859","nanos":726623600},"testStepId":"78fd65c3-dd6d-4a2a-9e63-51de73e3a228","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepStarted":{"timestamp":{"seconds":"1757961859","nanos":727621100},"testStepId":"d53b60c4-fbcc-4ce6-91a4-718bece02d0d","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepFinished":{"testStepResult":{"status":"PASSED","duration":{"nanos":130743700}},"timestamp":{"seconds":"1757961859","nanos":858364800},"testStepId":"d53b60c4-fbcc-4ce6-91a4-718bece02d0d","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepStarted":{"timestamp":{"seconds":"1757961859","nanos":860293900},"testStepId":"b93d7b43-fd95-4351-b78e-632b86975b43","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepFinished":{"testStepResult":{"status":"PASSED","duration":{"seconds":"1","nanos":345801200}},"timestamp":{"seconds":"1757961861","nanos":206095100},"testStepId":"b93d7b43-fd95-4351-b78e-632b86975b43","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepStarted":{"timestamp":{"seconds":"1757961861","nanos":207075900},"testStepId":"31493c18-bad8-4011-8099-7f66a384a4c1","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepFinished":{"testStepResult":{"status":"PASSED","duration":{}},"timestamp":{"seconds":"1757961861","nanos":207075900},"testStepId":"31493c18-bad8-4011-8099-7f66a384a4c1","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepStarted":{"timestamp":{"seconds":"1757961861","nanos":207075900},"testStepId":"6fd6fbbc-f043-4077-9535-9b785b1eace3","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testStepFinished":{"testStepResult":{"status":"PASSED","duration":{"seconds":"3","nanos":188158000}},"timestamp":{"seconds":"1757961864","nanos":395233900},"testStepId":"6fd6fbbc-f043-4077-9535-9b785b1eace3","testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testCaseFinished":{"timestamp":{"seconds":"1757961864","nanos":396491600},"testCaseStartedId":"0793dfbe-8396-4d16-bc12-7e5b5ff3f492"}},{"testCase":{"id":"4082215b-27b2-4033-b48e-7d37ec79f0e5","pickleId":"b4acacab-8149-465d-acb2-920483394645","testSteps":[{"id":"a5e7b881-57d1-410b-a60e-025e6a4cb647","pickleStepId":"4e47faa4-9352-4510-9953-630d18ab0920","stepDefinitionIds":["9bf3c4ae-3607-4f02-9445-e5bc223f1719"],"stepMatchArgumentsLists":[{"stepMatchArguments":[{"parameterTypeName":"string","group":{"start":21,"value":"\"https://magento2-demo.magebit.com/\"","children":[{"start":22,"value":"https://magento2-demo.magebit.com/","children":[{}]},{"children":[{}]}]}}]}]},{"id":"1f1ff826-d86c-43b1-9612-50d6bacb0f2b","pickleStepId":"53ade69d-559a-49e3-8e97-d8c2cec29c9a","stepDefinitionIds":["804f43df-3ad3-4891-96f7-9c20e11484c7"],"stepMatchArgumentsLists":[{}]},{"id":"b16cd222-075c-4adf-a1e0-38ca7ab25096","pickleStepId":"3084c098-6f3a-4a25-8579-3f6061844e31","stepDefinitionIds":["ab63e145-6c95-4559-8d76-49f20892d006"],"stepMatchArgumentsLists":[{}]},{"id":"f4a24c00-98a1-4f62-917c-0be60ef5a202","pickleStepId":"9f460f22-f709-45ed-a665-9ff5e38b18c0","stepDefinitionIds":["2bba57ce-ac87-405d-a4e7-dec9d30b1d04"],"stepMatchArgumentsLists":[{}]},{"id":"025d6d46-b8fc-4bbb-a80d-65544c8b205a","pickleStepId":"1a7d3f77-9b5c-4b9f-b6fc-278284da22e9","stepDefinitionIds":["9d9ee189-154a-4e96-8784-f0d362b03fa0"],"stepMatchArgumentsLists":[{}]},{"id":"0c7d3190-2344-40a1-a36c-26b42b94d1ce","pickleStepId":"4fbc8f69-899c-4322-b8d4-5b0264f2ccd6","stepDefinitionIds":["5dec8116-ff90-40dd-a34b-45c0ba300c93"],"stepMatchArgumentsLists":[{}]},{"id":"abb37c85-7526-4355-8239-c47e1cbb6276","pickleStepId":"8184d165-1c3c-4b9b-bade-fe6312ab8e95","stepDefinitionIds":["260005f2-479d-4dd2-964f-abb4d3fd85bc"],"stepMatchArgumentsLists":[{}]},{"id":"0ac7dc27-af23-4c38-9666-4c0361262387","pickleStepId":"2e53aab1-1675-437e-b554-e50bc3de08d7","stepDefinitionIds":["70ac87b8-ba7b-4a57-a3d6-09fc2a41cc0d"],"stepMatchArgumentsLists":[{}]},{"id":"0626b933-108a-4f31-b914-5a4fbb4e9245","pickleStepId":"8fee72d4-183c-4d19-8b1f-b39c221cb274","stepDefinitionIds":["c6283a80-c322-4b4d-8f85-07aa140c9d7b"],"stepMatchArgumentsLists":[{}]},{"id":"fcdc8275-5a59-4063-9f24-500ddc2327a2","pickleStepId":"67162ca2-076e-4505-9528-778293b011d8","stepDefinitionIds":["5ccd9881-296e-4206-89d5-3d54cc6f96d1"],"stepMatchArgumentsLists":[{}]},{"id":"5a8f8c47-4359-424e-a963-033f7eaf8cdd","pickleStepId":"40e47e01-367a-4b19-a152-0fbbb7c82e51","stepDefinitionIds":["7bdc2b58-af96-4259-b98e-4eb9f5fc7791"],"stepMatchArgumentsLists":[{}]},{"id":"ef3f3bb9-6765-4535-8553-be72229f92e2","pickleStepId":"b9cd2c64-b99e-4fe0-bb00-df5bb4343570","stepDefinitionIds":["902a88f8-d8f2-49b0-b083-5a27648c7ab1"],"stepMatchArgumentsLists":[{}]},{"id":"1caa969b-894f-4582-9c7e-efb121398654","pickleStepId":"4e467b43-7e30-4085-99fb-9ff1ba436347","stepDefinitionIds":["39d0cb12-71ab-429e-a633-a0b72bda33c1"],"stepMatchArgumentsLists":[{}]},{"id":"8a8a827f-54a9-45d7-9f6d-f3f1d7d4e087","pickleStepId":"d3c17d51-4e97-4430-9b7a-a8266730ac77","stepDefinitionIds":["9acc52c2-e016-47d3-988e-c9957df94bfc"],"stepMatchArgumentsLists":[{}]},{"id":"36ca0c94-8844-464f-92dd-ec72b76a9b0c","pickleStepId":"a96c87c7-4d66-44f9-af6a-eac08bf161a9","
